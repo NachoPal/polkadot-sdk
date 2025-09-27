@@ -562,7 +562,13 @@ fn find_package_by_manifest_path<'a>(
 	manifest_path: &Path,
 	crate_metadata: &'a cargo_metadata::Metadata,
 ) -> &'a cargo_metadata::Package {
-	if let Some(pkg) = crate_metadata.packages.iter().find(|p| p.manifest_path == manifest_path) {
+	println!("Searching for package '{}'", pkg_name);
+    println!("Looking for exact manifest path: {:?}", manifest_path);
+
+	if let Some(pkg) = crate_metadata.packages.iter().find(|p| {
+		println!("-- p.manifest_path: {:?}", p.manifest_path);
+		p.manifest_path == manifest_path
+	}) {
 		return pkg
 	}
 
